@@ -1,186 +1,159 @@
-# VedaAuth & Vault: Manual QA Testing & Security Verification Suite
+# 🛠️ Software Testing Portfolio
 
-An industry-standard manual software testing portfolio showcasing professional QA methodology, structured risk assessment, and comprehensive defect verification against **VedaAuth & Vault (Build v1.0.4).**
+Welcome to my **Software Testing Portfolio**.
 
----
+This repository documents my journey in **Software Quality Assurance (QA)** through hands-on projects that simulate real-world testing workflows. Each project is organized into its own directory and demonstrates a structured QA process—from requirement analysis and test planning to execution, defect reporting, and documentation.
 
-# 🚀 Project Overview
-
-In professional software development, manual testing is not just *"clicking buttons"*—it is a structured, analytical exploration of software boundaries, security posture, and user experience.
-
-This project simulates a pre-production validation cycle for **VedaAuth & Vault**, a secure client-side authentication engine and encrypted notes locker.
-
-By analyzing the system requirements, identifying potential threat vectors, and mapping high-risk user flows, this suite demonstrates how structured QA protects user data privacy and prevents critical system failures before software reaches production.
+The goal of this repository is to build practical experience while progressing from **Manual Testing** to **Automation Testing** using industry-standard tools and methodologies.
 
 ---
 
-# 📋 1. Project Scope
+# 🎯 Repository Objectives
 
-A clearly defined scope ensures optimal test coverage while preventing unnecessary scope creep.
+This repository is built to demonstrate practical experience in:
 
-## 📥 In Scope (Critical-to-Quality Features)
+- Manual Software Testing
+- API Testing & Integration Validation *(Upcoming)*
+- Test Automation *(Upcoming)*
+- Continuous Testing & CI/CD *(Upcoming)*
+- Industry-standard QA documentation and reporting
 
-### Identity & Access Control
-
-- Validation of email formatting
-- Password complexity verification (Length **L ≥ 8**, character diversity)
-- SQL Injection (SQLi) authentication bypass testing
-- Login validation and authentication workflows
-
-### Vault Data Privacy
-
-- Verification of password masking (`••••••••`)
-- Show/Hide password toggle functionality
-- Secure notes visibility controls
-
-### Session Security
-
-- Logout invalidates user session
-- Browser Back button cannot restore authenticated state
-- Unauthorized access prevention
-
-### Input Boundary Stress Testing
-
-- Validation of maximum input lengths (L ≥ 200 characters)
-- Prevention of client-side crashes due to oversized inputs
+Each project follows a structured QA workflow, including requirement analysis, risk assessment, test case design, execution, and defect reporting.
 
 ---
 
-## 📤 Out of Scope
-
-- Performance & Load Testing (10,000+ concurrent users)
-- Third-party OAuth (Google, GitHub SSO)
-- Backend API security testing
-- Database penetration testing
-
----
-
-# ⚡ 2. Risk Assessment & Mitigation Strategy
-
-Risk-Based Testing (RBT) prioritizes testing efforts according to business impact and probability of occurrence.
-
-| Risk ID | Risk Scenario | Probability | Impact | Risk Level | QA Testing Mitigation Strategy |
-|----------|---------------|------------|--------|------------|--------------------------------|
-| **R-001** | **Authentication Bypass (SQLi)**<br><br>An attacker injects SQL payloads into login fields to bypass authentication. | Medium | Critical | **High** | Execute SQL Injection payloads across username and email input fields during authentication testing. |
-| **R-002** | **Sensitive Data Leakage**<br><br>Plain-text secure notes remain visible in the DOM or browser cache after logout. | High | High | **High** | Verify masking behavior, inspect DOM after logout, and validate browser Back-button navigation does not expose sensitive information. |
-| **R-003** | **Client-Side Memory Leak / DoS**<br><br>Excessively long input strings cause browser instability or application crashes. | Low | Medium | **Medium** | Perform Boundary Value Analysis using extremely long inputs (L ≥ 200) across all registration fields. |
-| **R-004** | **Off-by-One Password Validation**<br><br>Password validation incorrectly rejects or accepts boundary values (e.g., `L > 8` instead of `L ≥ 8`). | Medium | Medium | **Medium** | Execute Boundary Value Analysis using password lengths of **7**, **8**, and **9** characters. |
-
----
-
-# 🛠️ 3. Testing Strategy & Methodology
-
-This suite applies multiple complementary testing techniques to maximize functional and security coverage.
+# 📂 Repository Structure
 
 ```text
-                  MANUAL TESTING STRATEGY
-                           │
-      ┌────────────────────┼────────────────────┐
-      │                    │                    │
-      ▼                    ▼                    ▼
- Functional Tests     Boundary Value      Security Testing
-  • UI Integrity      • EP & BVA          • SQL Injection
-  • State Changes     • Character Limits  • Unauthorized Access
+SoftwareTesting/
+│
+├── AuthVault/
+│   ├── README.md
+│   ├── Requirement_Traceability_Matrix.md
+│   ├── AuthVault - RTM.csv
+│   ├── bugs.md
+│   ├── test-cases/
+│   │   ├── vedaauth_test_suite.md
+│   │   └── AuthVault - vedaauth_test_suite.csv
+│   ├── evidence/
+│   └── main.html
+│
+├── API-Testing-Lab/          (Future)
+├── Playwright-Automation/    (Future)
+├── Cypress-E2E/              (Future)
+├── Selenium-Framework/       (Future)
+│
+└── README.md
 ```
 
-## A. Test Case Design Techniques
-
-### Equivalence Partitioning (EP)
-
-Inputs are divided into valid and invalid classes.
-
-**Example**
-
-Valid Email
-
-```
-user@domain.com
-```
-
-Invalid Emails
-
-```
-user@domain
-user@com
-@domain.com
-```
+Each project folder contains its own documentation, test cases, execution evidence, and defect reports.
 
 ---
 
-### Boundary Value Analysis (BVA)
+# 📁 Current Projects
 
-Tests values immediately below, at, and above critical limits.
-
-Example for password validation (**L ≥ 8**):
-
-- Length = 7 ❌
-- Length = 8 ✅
-- Length = 9 ✅
+| Project | Description | Status |
+|----------|-------------|:------:|
+| **AuthVault** | Manual QA testing project for a secure authentication and encrypted vault application covering requirement analysis, RTM, risk assessment, test case design, execution, and defect reporting. | ✅ Completed |
 
 ---
 
-### Negative Testing
+# 📈 QA Engineering Roadmap
 
-Deliberately supplies:
+To build an end-to-end QA engineering profile, this repository will evolve through three progressive phases.
 
-- Empty fields
-- Invalid characters
-- Unexpected inputs
-- Malformed data
+## 🚀 Phase 1 — Manual QA Fundamentals *(Current)*
 
-to verify graceful error handling.
+### Focus Areas
 
----
+- Functional Testing
+- Boundary Value Analysis (BVA)
+- Equivalence Partitioning (EP)
+- Security Testing
+- Session Testing
+- Requirements Traceability Matrix (RTM)
+- Risk-Based Testing (RBT)
+- Defect Reporting
+- QA Documentation
 
-## B. Defect Classification Framework
+**Completed Project**
 
-Each discovered bug is categorized by **Severity** and **Priority**.
-
-| Severity | Description |
-|----------|-------------|
-| 🔴 Blocker / Critical | Application crash, authentication bypass, or sensitive data exposure |
-| 🟠 Major / High | Core business workflow fails with no workaround |
-| 🟡 Minor / Medium | Functional issue with an available workaround |
-| 🟢 Low / Cosmetic | UI inconsistencies, spelling mistakes, alignment issues |
+- ✅ AuthVault — Manual QA Testing & Security Verification Suite
 
 ---
 
-# 🗂️ 4. Test Deliverables & Execution
+## ⚙️ Phase 2 — API Testing & Integration Validation *(Upcoming)*
 
-Repository contents:
+### Focus Areas
 
-| File | Purpose |
-|------|---------|
-| **README.md** | Project overview, methodology, scope, and risk assessment |
-| **vedaauth_test_suite.md** | Manual test cases with expected results |
-| **AuthVault - vedaauth_test_suite.csv** | Raw, spreadsheet-compatible execution logs with step details, outputs, and PASS/FAIL statuses. |
-| **Requirements_Traceability_Matrix.md** | Requirements mapped to test cases proving $100\%$ coverage. |
-| **AuthVault - RTM.csv** | Raw Spreadsheet-compatible Requirement Traceability matrix |
-| **main.html** | Practice application containing intentionally injected defects |
-| **bugs.md** | Bug report log documenting discovered defects |
+- REST API Testing
+- Postman Collections
+- Newman CLI
+- Python `requests`
+- JSON Schema Validation
+- Integration Testing
+- Authentication & Authorization Testing
+
+**Goal**
+
+Develop automated API validation suites that verify backend functionality independently of the user interface.
+
+---
+
+## 🤖 Phase 3 — End-to-End Automation & CI/CD *(Upcoming)*
+
+### Focus Areas
+
+- Playwright
+- Cypress
+- Selenium WebDriver
+- Page Object Model (POM)
+- GitHub Actions
+- Automated Regression Testing
+- Continuous Integration (CI/CD)
+
+**Goal**
+
+Build scalable automation frameworks capable of executing end-to-end test suites within continuous integration pipelines.
 
 ---
 
-# 👨‍💻 How to Review This Portfolio
+# 🛠 Tools & Technologies
 
-### 1. Review the Strategy
+### Version Control
 
-Read this document to understand the testing scope, methodology, and risk analysis.
+- Git
+- GitHub
 
-### 2. Examine Traceability
+### Documentation
 
-Open **Requirements_Traceability_Matrix.md** or **AuthVault - RTM.csv**(raw) to verify mapping between specifications and test cases, confirming $100\%$ coverage.
+- Markdown
+- Google Sheets
+- Visual Studio Code
 
-### 3. Examine Test Cases
+### Current Testing Tools
 
-Open **vedaauth_test_suite.md** to read detailed test scripts, and check **AuthVault - vedaauth_test_suite.csv** for raw inputs, actual behavior, and execution results.
+- Chrome DevTools
+- HTML Test Applications
 
-### 4. Run the Application
+### Planned Technologies
 
-Download **main.html**, open it locally in any browser, and run the manual test scenarios.
-
-### 5. Review Bug Reports
-
-Inspect **bugs.md** to see professionally documented defects discovered during execution.
+- Postman
+- Newman
+- Python
+- Playwright
+- Cypress
+- Selenium WebDriver
+- GitHub Actions
 
 ---
+
+# 🎯 Long-Term Goal
+
+My objective is to build a comprehensive QA engineering portfolio that demonstrates practical experience across the complete software testing lifecycle—from manual testing and security validation to API testing, UI automation, and continuous integration.
+
+Each project in this repository represents a step toward becoming a well-rounded **Software QA / Test Automation Engineer** by emphasizing practical implementation, structured documentation, and industry-standard testing practices.
+
+# 📬 Feedback
+
+Suggestions and feedback are always welcome!
