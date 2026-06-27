@@ -1,0 +1,54 @@
+TC_ID,TC_description,Step Name,Test Data,Step Description,Expected Result,Actual Result,Status
+TC-REG-001,verify user registeration using valid data,step 1,(local url),open browser and run the url,user is on the registration screen,user is on the registration screen,pass
+,,step 2,Email: test123@domain.com password:P@ss1234 ,enter the valid email address and password and click Sign up,"The system displays a success confirmation message, clears the input fields, and cleanly redirects the viewport to the Login state.",the system displays Error: Password must be strictly greater than 8 characters.,fail
+,,,,,,,
+TC-REG-002,verify system handles long password without causing issues,step 1,(local url),open browser and run the url,user is on the registration screen,user is on the registration screen,pass
+,,step 2,Email: test123@domain.com password:A111...1# (length = 250),enter the email address and password and click sign up,"The system securely processes the input. If registration succeeds, the app transitions smoothly. If maximum length limits are exceeded, the UI handles it gracefully with an explicit validation error without freezing or crashing the tab.","the system crashed and displayed an error message saying ""System Error: Maximum stack call size exceeded""",fail
+,,,,,,,
+TC-REG-003,verify the email format with invalid data,step 1,(local url),open browser and run the url,user is on the registration screen,user is on the registration screen,pass
+,,step 2,"emails:                1. missing_at_domain.com
+
+
+
+2. user@missingdomain
+
+
+
+3. user@.com
+
+
+
+4. @domain.com                      password:SecureP@ss1",enter the invalid email and valid password and click sign up and repeat steps for all the emails,Registration is blocked for all entries. The system displays a clear inline validation error stating the email format is invalid.,"system displays a clear error message ""Error: Please enter a valid email structure"" only for 1 and 4. System failed to block for entries 2 and 3.",fail
+,,,,,,,
+TC-REG-004,checking password boundry edge case ,step 1,(local url),open browser and run the url,user is on the registration screen,user is on the registration screen,pass
+,,step 2,"Email: test123@domain.com
+
+Password: P@ss123",enter the email and the password and click sign up,"Registration fails. An inline validation error is displayed: ""Password must be at least 8 characters long.""","Registration fails. An inline validation error is displayed: ""Password must be at least 8 characters long.""",pass
+,,,,,,,
+TC-REG-005,checking the password complexity function,step 1,(local url),open browser and run the url,user is on the registration screen,user is on the registration screen,pass
+,,step 2,"Email: test123@domain.com
+Password variations:
+1. securepass1# (No Upper)
+2. SECUREP@SS1 (No Lower)
+3. SecureP@ss (No Digit)
+4. SecurePass123 (No Special Char)",enter email and password and click sign up and repeat for all the passwords,Registration is blocked for all inputs. Clear validation messages specify which complexity elements are missing.,Registration failed to block for 2.,fail
+,,,,,,,
+TC-LOG-001,testing SQL injection attack,step 1 ,(local url),open browser and run the url and navigate to the login screen,user is on the login screen,user is on the login screen,pass
+,,step 2,"Email: ' OR '1'='1
+
+Password: anyPassword1!",enter the sql injection string in the email field and the password and click the login button.,"Login fails securely. The application handles the string as a literal value, rejects the login, and displays: ""Invalid credentials"". No vault access is allowed.",Login fails. Error: Incorrect username or password.,pass
+,,,,,,,
+TC-UI-001,testing the Visibility Toggle State Integrity functionality,step 1,(local url),open browser and run the url and navigate to the login screen,user is on the login screen,user is on the login screen,pass
+,,step 2,email: test123@domain.com password:P@ss1234,enter the valid email and password and click the login button,user is viewing the secure vault dashboard,user is viewing the secure vault dashboard,pass
+,,step 3,,create or view a sensitive note in the vault,default mask state,default mask state,pass
+,,step 4,,"click the ""Eye"" icon",the note content should be visible.,the note content is visible.,pass
+,,step 5,,"click the ""Eye"" icon again",it should be hidden again,it is hidden again,pass
+,,,,,,,
+TC-SESS-001,testing the logout session feature,step 1,(local url),open browser and run the url and navigate to the login screen,user is on the login screen,user is on the login screen,pass
+,,step 2,email: valid_user1@domain.com password:P@ss1234,enter the valid email and password and click the login button,user is viewing the secure vault dashboard,user is viewing the secure vault dashboard,pass
+,,step 3,,"1. Click the ""Logout"" button in the dashboard header.",Active session is securely terminated. User is redirected to Login screen. Form inputs are fully cleared of sensitive inputs.,Active session is securely terminated. User is redirected to Login screen. Form inputs are fully cleared of sensitive inputs.,pass
+,,,,,,,
+TC-SESS-002,testing the browser back navigation block functionality,step 1,(local url),open browser and run the url and navigate to the login screen,user is on the login screen,user is on the login screen,pass
+,,step 2,email: valid_user1@domain.com password:P@ss1234,enter the valid email and password and click the login button,user is viewing the secure vault dashboard,user is viewing the secure vault dashboard,pass
+,,step 3,,"Click ""Logout"" from the Vault dashboard header.",redirect to login screen,redirect to login screen,pass
+,,step 4,,"click the browser's ""Back"" arrow",Browser is blocked from rendering the Vault. The application detects the expired session and immediately redirects back to the login page.,Browser is blocked from rendering the Vault. The application detects the expired session and immediately redirects back to the login page.,pass
