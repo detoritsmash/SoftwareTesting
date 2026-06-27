@@ -1,0 +1,12 @@
+Requirement ID,Requirement Category,"
+
+Description of Requirement",Mapped Test Case ID(s),Coverage Status
+REQ-AUTH-001,Authentication,"The system must validate email formatting structures, accepting only fully qualified standard domains (e.g., name@domain.com).",TC-REG-003,Covered
+REQ-AUTH-002,Authentication,The registration module must enforce a minimum password length restriction of L>=8 characters.,"TC-REG-001, TC-REG-004",Covered
+REQ-AUTH-003,Authentication,"The password complexity algorithm must require at least one uppercase letter, one digit, and one special character from the set {@,$,#,%,&,*}.","TC-REG-001, TC-REG-005",Covered
+REQ-AUTH-004,Security,The login inputs must sanitize raw database character strings to prevent SQL Injection authentication bypass attempts.,TC-LOG-001,Covered
+REQ-VALT-001,UI & Data Privacy,Sensitive data values inside the vault container must be masked using bullet characters (••••••••) by default to prevent visual shoulder-surfing leakage.,TC-UI-001,Covered
+REQ-VALT-002,UI & Data Privacy,The system must provide an interactive toggle to reveal and re-mask vault values cleanly.,TC-UI-001,Covered
+REQ-SESS-001,Session Security,"Logging out must immediately destroy the active session, return the user to the login state, and clear all transient form fields.",TC-SESS-001,Covered
+REQ-SESS-002,Session Security,"The application must block browser navigation state bypasses; navigating ""Back"" after a logout must not render sensitive vault states.",TC-SESS-002,Covered
+REQ-STRS-001,Boundary Stress,The input parsing logic must handle boundary buffers gracefully; passwords of length L>= 200 must not trigger a client-side stack overflow or application crash.,TC-REG-002,Covered
